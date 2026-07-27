@@ -1,0 +1,22 @@
+[Unit]
+Description=AgriQion Industrial Cold Storage Gateway Daemon
+After=network.target sys-subsystem-net-devices-ttyUSB0.device
+Wants=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/agriqion/raspberry_pi_gateway
+ExecStart=/usr/bin/python3 /opt/agriqion/raspberry_pi_gateway/gateway_daemon.py
+Restart=always
+RestartSec=5
+Environment=AGRIQION_DB_PATH=/var/lib/agriqion/agriqion_gateway.db
+Environment=MODBUS_SERIAL_PORT=/dev/ttyUSB0
+Environment=MODBUS_BAUD_RATE=9600
+
+# Security Hardening Settings
+ProtectSystem=full
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

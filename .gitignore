@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Databases & local files
+*.db
+*.sqlite3
+
+# Backups and temporary files
+backups/
+waste/
+*.tar.gz
+*.bak
+*.tmp
+
+# IDE & OS files
+.vscode/
+.DS_Store
+Thumbs.db
